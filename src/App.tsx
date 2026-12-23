@@ -59,7 +59,12 @@ function RunnerGame({ onClose }: { onClose: () => void }) {
     const ctx = canvas?.getContext("2d");
     if (!canvas || !ctx) return;
     let raf = 0;
-    const draw = () => {
+    let previousTime = 0;
+    const frameDuration = 1000 / 60;
+    const draw = (timestamp: number) => {
+      const delta = previousTime === 0 ? frameDuration : Math.min(timestamp - previousTime, 50);
+      previousTime = timestamp;
+      const frameScale = delta / frameDuration;
       const g = gameRef.current;
       const w = canvas.width, h = canvas.height, ground = 238;
       ctx.clearRect(0, 0, w, h);
@@ -74,10 +79,10 @@ function RunnerGame({ onClose }: { onClose: () => void }) {
         ctx.fillStyle = "rgba(109,211,255,.55)"; ctx.fillRect(x, ground + 18, 3, 3);
       }
       if (running && !over) {
-        g.frame++;
-        g.velocity += 0.62; g.playerY = Math.min(0, g.playerY + g.velocity);
+        g.frame += frameScale;
+        g.velocity += 0.62 * frameScale; g.playerY = Math.min(0, g.playerY + g.velocity * frameScale);
         if (g.playerY === 0) { g.velocity = 0; g.jumping = false; }
-        g.obstacleX -= 5 + Math.min(g.score / 180, 4);
+        g.obstacleX -= (5 + Math.min(g.score / 180, 4)) * frameScale;
         if (g.obstacleX < -30) { g.obstacleX = w + 20 + Math.random() * 130; g.score += 10; setScore(g.score); }
         if (intersects(
           { x: 55, y: ground - 38 + g.playerY, width: 27, height: 30 },
