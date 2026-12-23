@@ -1,256 +1,39 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>DOMA RUNNER // Futuristic Cyber Endless Runner</title>
-  <link rel="stylesheet" href="styles.css" />
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DOMA ARCADE — Play the Classics. Own the Future.</title>
+<meta name="description" content="Discover the DOMA ARCADE universe. Play retro-inspired arcade games and chase the high score.">
+<style>
+:root{color-scheme:dark;--bg:#060b13;--panel:#0b1521;--line:#1b3444;--cyan:#4bd5ff;--muted:#91a5b8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:#eaf4ff;font-family:Inter,Arial,sans-serif;min-height:100vh}
+header{height:70px;border-bottom:1px solid #1b2b39;display:flex;align-items:center;justify-content:space-between;padding:0 4.2%;position:sticky;top:0;background:#070d16f2;z-index:5}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:1px}.mark{width:28px;height:28px;border:2px solid var(--cyan);transform:rotate(45deg);display:grid;place-items:center;box-shadow:0 0 18px #42cfff55}.mark:after{content:"";width:8px;height:8px;background:var(--cyan)}.brand small{display:block;color:#71869b;font-size:8px;letter-spacing:2px;margin-top:3px}
+nav{display:flex;gap:38px}nav a,.wallet{color:#a7bacb;text-decoration:none;font-size:11px;letter-spacing:1.5px}nav a.active,nav a:hover{color:#fff;border-bottom:2px solid var(--cyan);padding-bottom:25px}.wallet{border:1px solid #386074;padding:12px 18px;color:#c5efff}
+.hero{min-height:600px;padding:82px 8.4% 64px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:40px;border-bottom:1px solid #172a39;background:radial-gradient(ellipse at 78% 45%,#0a2840 0,transparent 34%),linear-gradient(90deg,#07101b,#060b13)}
+.kicker{font:10px monospace;letter-spacing:3px;color:var(--cyan);margin-bottom:26px}.kicker:before{content:"";display:inline-block;width:24px;height:1px;background:var(--cyan);vertical-align:middle;margin-right:12px}
+h1{font-size:clamp(48px,5.3vw,78px);line-height:.98;letter-spacing:-3px;margin:0;font-weight:900}h1 span{color:var(--cyan)}.intro{color:#9aabba;line-height:1.9;font-size:13px;margin:24px 0}.actions{display:flex;gap:28px;align-items:center;margin-top:26px}.primary{background:var(--cyan);color:#04121d;padding:15px 23px;text-decoration:none;font-size:11px;font-weight:800;letter-spacing:1.5px}.secondary{color:#d8e9f5;text-decoration:none;font-size:11px;letter-spacing:1.4px}.tags{display:flex;gap:25px;color:#7694a8;font:9px monospace;letter-spacing:1.5px;margin-top:52px}
+.arcade-art{height:330px;display:grid;place-items:center;position:relative}.machine{width:220px;height:270px;border:1px solid #416b82;background:linear-gradient(145deg,#132b3b,#07111d 65%);transform:rotate(5deg);box-shadow:0 0 60px #28c9ff20;padding:24px;text-align:center}.machine:before{content:"DOMA ARCADE";font:10px monospace;letter-spacing:3px;color:#9beaff}.screen{margin:22px auto 12px;height:135px;background:#020912;border:1px solid #23475c;display:grid;place-items:center;color:var(--cyan);font-size:25px;font-weight:900;text-shadow:0 0 18px var(--cyan)}.screen small{display:block;font:8px monospace;letter-spacing:3px}.chip{position:absolute;border:1px solid #38637a;background:#091724;padding:12px;color:#b8eaff;font:9px monospace;letter-spacing:1px}.chip.top{top:28px;right:4%}.chip.bottom{bottom:38px;left:2%}
+section.games{padding:64px 8.4% 80px}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:28px}.section-head .kicker{margin-bottom:14px}h2{font-size:28px;margin:0;letter-spacing:-1px}.section-head h2 span{color:var(--cyan)}.all{color:#c6eaff;text-decoration:none;font:10px monospace;letter-spacing:1.5px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.game{min-height:265px;border:1px solid #203544;background:#0b1520;display:flex;flex-direction:column;position:relative;overflow:hidden}.art{height:165px;display:grid;place-items:center;position:relative;background:radial-gradient(ellipse at 50% 45%,var(--glow),transparent 54%),linear-gradient(135deg,#10283a,#08111b)}.art:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#8ac9e90b 1px,transparent 1px),linear-gradient(90deg,#8ac9e90b 1px,transparent 1px);background-size:22px 22px}.symbol{font-size:54px;color:#a8edff;text-shadow:0 0 25px #49d7ff;z-index:1}.number{position:absolute;top:14px;left:16px;color:#a8c8d8;font:9px monospace;letter-spacing:2px}.details{padding:16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex:1}.type{font:9px monospace;color:#69dfff;letter-spacing:1.5px;margin-bottom:14px}.details h3{font-size:14px;margin:0 0 8px}.details p{font-size:11px;color:#879caf;margin:0;line-height:1.5}.play{border:1px solid #3b819a;color:#a8edff;text-decoration:none;padding:10px 13px;font:10px monospace;white-space:nowrap}.soon{border:1px solid #273744;color:#718494;padding:10px 13px;font:9px monospace}
+footer{border-top:1px solid #1a2c39;padding:25px 8.4%;color:#627c90;font:9px monospace;letter-spacing:1px;display:flex;justify-content:space-between}
+@media(max-width:850px){nav{gap:15px}.hero{grid-template-columns:1fr;padding-top:55px}.arcade-art{display:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){header{padding:0 18px}nav{display:none}.wallet{font-size:9px;padding:10px}.hero{padding:55px 22px}.tags{flex-wrap:wrap;gap:12px}.games{padding:45px 18px!important}.grid{grid-template-columns:1fr}.section-head{align-items:start;gap:15px;flex-direction:column}.game{min-height:245px}footer{padding:22px;gap:10px;flex-direction:column}}
+</style>
 </head>
 <body>
-  <div id="app">
-    <canvas id="gameCanvas" aria-label="DOMA RUNNER Game Canvas"></canvas>
-
-    <!-- In-Game HUD -->
-    <div id="hud" class="hud hidden">
-      <div class="hud-top">
-        <div class="hud-panel hud-left">
-          <div class="stat-group">
-            <span class="stat-label">SCORE</span>
-            <span id="hudScore" class="stat-value primary-glow">0</span>
-          </div>
-          <div class="stat-row-mini">
-            <span class="mini-label">BEST <strong id="hudBest">0</strong></span>
-            <span id="hudMultiplier" class="multiplier-pill">x1</span>
-          </div>
-          <div class="combo-bar-wrap" title="Combo Streak">
-            <div id="hudComboFill" class="combo-bar-fill"></div>
-          </div>
-        </div>
-
-        <div class="hud-center">
-          <div id="hudPowerups" class="powerups-bar"></div>
-          <div id="zoneBanner" class="zone-banner hidden">SECTOR 01 // CYBER GRID</div>
-        </div>
-
-        <div class="hud-panel hud-right">
-          <div class="hud-metrics">
-            <div class="metric-chip">
-              <span class="metric-icon dist-icon">DIST</span>
-              <span id="hudDistance" class="metric-val">0m</span>
-            </div>
-            <div class="metric-chip">
-              <span class="metric-icon coin-icon">●</span>
-              <span id="hudCoins" class="metric-val">0</span>
-            </div>
-            <div class="metric-chip">
-              <span class="metric-icon doma-icon">◆</span>
-              <span id="hudDoma" class="metric-val">0</span>
-            </div>
-          </div>
-          <div class="hud-actions">
-            <button id="btnHudMute" class="icon-btn" type="button" title="Mute / Unmute Sound" aria-label="Toggle Sound">🔊</button>
-            <button id="btnHudPause" class="icon-btn" type="button" title="Pause (P)" aria-label="Pause Game">⏸</button>
-          </div>
-        </div>
-      </div>
-
-      <div id="mobileHint" class="mobile-hint hidden">
-        Swipe <strong>UP</strong> to Jump • Swipe <strong>DOWN</strong> to Slide
-      </div>
-    </div>
-
-    <!-- Main Menu -->
-    <div id="menuScreen" class="overlay-screen">
-      <div class="panel menu-panel">
-        <div class="brand-badge">DOMA UNIVERSE // PROTOCOL 09</div>
-        <h1 class="game-title">
-          <span class="title-doma">DOMA</span>
-          <span class="title-runner">RUNNER</span>
-        </h1>
-        <p class="tagline">Outrun the grid. Dodge neon traps. Master the cybernetic void.</p>
-
-        <div class="record-strip">
-          <div class="record-item">
-            <span class="record-label">BEST SCORE</span>
-            <span id="menuBestScore" class="record-val">0</span>
-          </div>
-          <div class="record-item">
-            <span class="record-label">BEST DIST</span>
-            <span id="menuBestDist" class="record-val">0m</span>
-          </div>
-          <div class="record-item">
-            <span class="record-label">COIN BANK</span>
-            <span id="menuCoins" class="record-val coin-text">0</span>
-          </div>
-        </div>
-
-        <div class="menu-buttons">
-          <button id="btnStart" class="btn btn-primary btn-lg" type="button">
-            <span>INITIALIZE RUN</span>
-          </button>
-          <div class="btn-row">
-            <button id="btnSkins" class="btn btn-secondary" type="button">RUNNER SKINS</button>
-            <button id="btnHowTo" class="btn btn-secondary" type="button">HOW TO PLAY</button>
-          </div>
-          <div class="btn-row">
-            <button id="btnSettings" class="btn btn-ghost" type="button">SETTINGS</button>
-            <button id="btnMenuMute" class="btn btn-ghost" type="button">SOUND: ON</button>
-          </div>
-        </div>
-
-        <div class="controls-footer">
-          <span><strong>Desktop:</strong> Space / ↑ Jump • ↓ Slide • P Pause • R Restart</span>
-          <span><strong>Mobile:</strong> Swipe Up / Down</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Pause Screen -->
-    <div id="pauseScreen" class="overlay-screen hidden">
-      <div class="panel modal-panel">
-        <div class="modal-kicker">SYSTEM INTERRUPT</div>
-        <h2 class="modal-title">PAUSED</h2>
-        <div class="menu-buttons">
-          <button id="btnResume" class="btn btn-primary" type="button">RESUME RUN (P)</button>
-          <button id="btnPauseRestart" class="btn btn-secondary" type="button">RESTART (R)</button>
-          <button id="btnPauseSettings" class="btn btn-ghost" type="button">SETTINGS</button>
-          <button id="btnPauseMenu" class="btn btn-ghost" type="button">MAIN MENU</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Game Over Screen -->
-    <div id="gameOverScreen" class="overlay-screen hidden">
-      <div class="panel modal-panel gameover-panel">
-        <div id="newRecordBadge" class="new-record-badge hidden">★ NEW PERSONAL RECORD ★</div>
-        <div class="modal-kicker danger-text">CONNECTION SEVERED</div>
-        <h2 class="modal-title">RUN TERMINATED</h2>
-
-        <div class="summary-grid">
-          <div class="summary-box highlight">
-            <span class="summary-label">FINAL SCORE</span>
-            <span id="goScore" class="summary-value">0</span>
-          </div>
-          <div class="summary-box">
-            <span class="summary-label">BEST SCORE</span>
-            <span id="goBest" class="summary-value">0</span>
-          </div>
-          <div class="summary-box">
-            <span class="summary-label">DISTANCE</span>
-            <span id="goDistance" class="summary-value">0m</span>
-          </div>
-          <div class="summary-box">
-            <span class="summary-label">COINS EARNED</span>
-            <span id="goCoins" class="summary-value coin-text">+0</span>
-          </div>
-          <div class="summary-box">
-            <span class="summary-label">DOMA SHARDS</span>
-            <span id="goDoma" class="summary-value doma-text">0</span>
-          </div>
-          <div class="summary-box">
-            <span class="summary-label">MAX MULTIPLIER</span>
-            <span id="goCombo" class="summary-value">x1</span>
-          </div>
-        </div>
-
-        <div class="menu-buttons">
-          <button id="btnRestart" class="btn btn-primary btn-lg" type="button">RUN AGAIN (R)</button>
-          <div class="btn-row">
-            <button id="btnGoSkins" class="btn btn-secondary" type="button">SKINS</button>
-            <button id="btnGoMenu" class="btn btn-ghost" type="button">MAIN MENU</button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Skins Modal -->
-    <div id="skinsModal" class="overlay-screen hidden">
-      <div class="panel wide-panel">
-        <div class="modal-header">
-          <div>
-            <div class="modal-kicker">CYBERNETIC HANGAR</div>
-            <h2 class="modal-title">RUNNER SKINS</h2>
-          </div>
-          <div class="bank-pill">COIN BANK: <strong id="skinsCoinBank">0</strong></div>
-        </div>
-        <div id="skinsGrid" class="skins-grid"></div>
-        <div class="modal-footer">
-          <button id="btnCloseSkins" class="btn btn-secondary" type="button">BACK</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- How To Play Modal -->
-    <div id="howToModal" class="overlay-screen hidden">
-      <div class="panel wide-panel">
-        <div class="modal-header">
-          <div>
-            <div class="modal-kicker">TACTICAL BRIEFING</div>
-            <h2 class="modal-title">HOW TO PLAY</h2>
-          </div>
-        </div>
-        <div class="guide-grid">
-          <div class="guide-card">
-            <h3>CONTROLS</h3>
-            <ul>
-              <li><strong>Space / Up Arrow / W:</strong> Jump over spikes, drones, blades &amp; abyss gaps.</li>
-              <li><strong>Down Arrow / S:</strong> Slide under laser gates. Press mid-air to fast-fall into a slide!</li>
-              <li><strong>Mobile:</strong> Swipe Up to Jump, Swipe Down to Slide.</li>
-              <li><strong>P / Esc:</strong> Pause &nbsp;|&nbsp; <strong>R:</strong> Quick Restart.</li>
-            </ul>
-          </div>
-          <div class="guide-card">
-            <h3>POWER-UPS</h3>
-            <ul>
-              <li><span class="tag tag-cyan">SHIELD</span> Absorbs 1 fatal collision or rescues you from a gap.</li>
-              <li><span class="tag tag-purple">MAGNET</span> Pulls nearby Coins and DOMA Shards toward you.</li>
-              <li><span class="tag tag-gold">2X SCORE</span> Doubles all score gains for 10 seconds.</li>
-              <li><span class="tag tag-blue">HYPER BOOST</span> High-speed surge + auto-hover over gaps.</li>
-              <li><span class="tag tag-prism">PHASE INVINCIBLE</span> Smash through hazards for bonus points!</li>
-            </ul>
-          </div>
-          <div class="guide-card">
-            <h3>SCORING &amp; PROGRESSION</h3>
-            <ul>
-              <li>Distance, Coins, and <strong>DOMA Shards (◆)</strong> raise your score and build your <strong>Combo Multiplier (up to x5)</strong>.</li>
-              <li>Speed increases as you travel through 4 evolving DOMA environments.</li>
-              <li>Spend collected coins in the <strong>Runner Skins</strong> hangar to unlock new cyber suits!</li>
-            </ul>
-          </div>
-        </div>
-        <div class="modal-footer">
-          <button id="btnCloseHowTo" class="btn btn-primary" type="button">GOT IT</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Settings Modal -->
-    <div id="settingsModal" class="overlay-screen hidden">
-      <div class="panel modal-panel">
-        <div class="modal-kicker">SYSTEM CONFIGURATION</div>
-        <h2 class="modal-title">SETTINGS</h2>
-        <div class="settings-list">
-          <label class="setting-row">
-            <span>Synthwave Music</span>
-            <input id="optMusic" type="checkbox" class="toggle-input" checked />
-          </label>
-          <label class="setting-row">
-            <span>Sound Effects</span>
-            <input id="optSfx" type="checkbox" class="toggle-input" checked />
-          </label>
-          <label class="setting-row">
-            <span>Screen Shake</span>
-            <input id="optShake" type="checkbox" class="toggle-input" checked />
-          </label>
-        </div>
-        <div class="menu-buttons">
-          <button id="btnResetSave" class="btn btn-danger-outline" type="button">RESET LOCAL DATA</button>
-          <button id="btnCloseSettings" class="btn btn-primary" type="button">SAVE &amp; CLOSE</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script type="module" src="js/main.js"></script>
-</body>
-</html>
+<header><div class="brand"><i class="mark"></i><div>DOMA <span style="color:#52d8ff">ARCADE</span><small>POWERED BY DOMA</small></div></div><nav><a class="active" href="#discover">DISCOVER</a><a href="#games">GAMES</a><a href="#leaderboard">LEADERBOARD</a><a href="#wallet">WALLET</a></nav><a class="wallet" href="#wallet">▣ CONNECT WALLET</a></header>
+<main id="discover"><section class="hero"><div><div class="kicker">THE NEXT LEVEL OF NOSTALGIA</div><h1>PLAY THE<br><span>CLASSICS.</span><br>OWN THE FUTURE.</h1><p class="intro">A new arcade universe inspired by the 8-bit and 16-bit era.<br>Built for the Doma community. Ready for the next high score.</p><div class="actions"><a class="primary" href="runner.html">▶ &nbsp; PLAY NOW</a><a class="secondary" href="#games">EXPLORE GAMES &nbsp; →</a></div><div class="tags"><span>♧ RETRO DNA</span><span>ϟ ARCADE ENERGY</span><span>◎ DOMA ECOSYSTEM</span></div></div><div class="arcade-art"><div class="chip top">✧ 8-BIT SOUL</div><div class="machine"><div class="screen">INSERT<br>COIN<small>PRESS START</small></div><div style="color:#50d8ff;letter-spacing:9px">●●●</div></div><div class="chip bottom">♜ NEW HIGH SCORE</div></div></section>
+<section class="games" id="games"><div class="section-head"><div><div class="kicker">PICK YOUR PLAYER</div><h2>THE ARCADE <span>LINEUP</span></h2></div><a class="all" href="#games">VIEW ALL GAMES &nbsp; →</a></div><div class="grid">
+<article class="game"><div class="art" style="--glow:#07516b"><span class="number">GAME 01</span><span class="symbol">▰</span></div><div class="details"><div><div class="type">PLATFORMER · 8-BIT</div><h3>DOMA RUNNER</h3><p>Jump, dodge and chase the high score.</p></div><a class="play" href="runner.html">▶ PLAY</a></div></article>
+<article class="game"><div class="art" style="--glow:#48205e"><span class="number">GAME 02</span><span class="symbol">✦</span></div><div class="details"><div><div class="type">SHOOT ’EM UP · 16-BIT</div><h3>DOMA SPACE</h3><p>Defend the galaxy from endless waves.</p></div><span class="soon">SOON</span></div></article>
+<article class="game"><div class="art" style="--glow:#073f70"><span class="number">GAME 03</span><span class="symbol">╬</span></div><div class="details"><div><div class="type">MAZE · 8-BIT</div><h3>DOMA MAZE</h3><p>Find your way through shifting mazes.</p></div><span class="soon">SOON</span></div></article>
+<article class="game"><div class="art" style="--glow:#59301c"><span class="number">GAME 04</span><span class="symbol">▰</span></div><div class="details"><div><div class="type">RACING · 16-BIT</div><h3>DOMA RACING</h3><p>Own the track. Beat the clock.</p></div><span class="soon">SOON</span></div></article>
+<article class="game"><div class="art" style="--glow:#542044"><span class="number">GAME 05</span><span class="symbol">▦</span></div><div class="details"><div><div class="type">ARCADE · 8-BIT</div><h3>DOMA BREAKER</h3><p>Smash through blocks and level up.</p></div><span class="soon">SOON</span></div></article>
+<article class="game"><div class="art" style="--glow:#554414"><span class="number">GAME 06</span><span class="symbol">◆</span></div><div class="details"><div><div class="type">ADVENTURE · 16-BIT</div><h3>DOMA QUEST</h3><p>Explore, collect and face the unknown.</p></div><span class="soon">SOON</span></div></article>
+<article class="game"><div class="art" style="--glow:#124b3d"><span class="number">GAME 07</span><span class="symbol">⬡</span></div><div class="details"><div><div class="type">STRATEGY · 16-BIT</div><h3>DOMA TOWER</h3><p>Defend your base against incoming waves.</p></div><span class="soon">SOON</span></div></article>
+<article class="game"><div class="art" style="--glow:#4c1b29"><span class="number">GAME 08</span><span class="symbol">✹</span></div><div class="details"><div><div class="type">SURVIVAL · 16-BIT</div><h3>DOMA SURVIVAL</h3><p>Survive the arena and grow stronger.</p></div><span class="soon">SOON</span></div></article>
+<article class="game"><div class="art" style="--glow:#173b63"><span class="number">GAME 09</span><span class="symbol">⚔</span></div><div class="details"><div><div class="type">COMBAT · 16-BIT</div><h3>DOMA BATTLE</h3><p>Enter the arena and master your skills.</p></div><span class="soon">SOON</span></div></article>
+<article class="game"><div class="art" style="--glow:#463b68"><span class="number">GAME 10</span><span class="symbol">✧</span></div><div class="details"><div><div class="type">PUZZLE · 8-BIT</div><h3>DOMA PUZZLE</h3><p>Solve clever challenges and unlock the next stage.</p></div><span class="soon">SOON</span></div></article>
+</div></section></main><footer><span>© DOMA ARCADE · POWERED BY DOMA</span><span>INSERT COIN. PLAY FOREVER.</span></footer>
+</body></html>
