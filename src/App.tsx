@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { getBestScore, recordGameResult } from "./core/profile";
 import {
   ArrowRight, Gamepad2, Globe2, Menu, Pause, Play, RotateCcw, ShieldCheck,
   Sparkles, Trophy, Wallet, X, Zap
@@ -28,7 +29,7 @@ function RunnerGame({ onClose }: { onClose: () => void }) {
   const [score, setScore] = useState(0);
   const [running, setRunning] = useState(true);
   const [over, setOver] = useState(false);
-  const [best, setBest] = useState(() => { try { return Number(localStorage.getItem("doma-runner-best") || 0); } catch { return 0; } });
+  const [best, setBest] = useState(() => getBestScore("runner"));
   const gameRef = useRef({ frame: 0, playerY: 0, velocity: 0, obstacleX: 650, score: 0, alive: true, jumping: false });
 
   const restart = useCallback(() => {
@@ -79,8 +80,8 @@ function RunnerGame({ onClose }: { onClose: () => void }) {
         if (g.obstacleX < -30) { g.obstacleX = w + 20 + Math.random() * 130; g.score += 10; setScore(g.score); }
         if (g.obstacleX < 93 && g.obstacleX > 48 && g.playerY > -37) {
           g.alive = false; setOver(true); setRunning(false);
-          const newBest = Math.max(best, g.score);
-          setBest(newBest); try { localStorage.setItem("doma-runner-best", String(newBest)); } catch { /* Storage may be unavailable in private browsing. */ }
+          const result = recordGameResult("runner", g.score);
+          setBest(result.bestScore);
         }
       }
       // Player
