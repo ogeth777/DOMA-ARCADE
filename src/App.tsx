@@ -28,7 +28,7 @@ function RunnerGame({ onClose }: { onClose: () => void }) {
   const [score, setScore] = useState(0);
   const [running, setRunning] = useState(true);
   const [over, setOver] = useState(false);
-  const [best, setBest] = useState(() => Number(localStorage.getItem("doma-runner-best") || 0));
+  const [best, setBest] = useState(() => { try { return Number(localStorage.getItem("doma-runner-best") || 0); } catch { return 0; } });
   const gameRef = useRef({ frame: 0, playerY: 0, velocity: 0, obstacleX: 650, score: 0, alive: true, jumping: false });
 
   const restart = useCallback(() => {
@@ -80,7 +80,7 @@ function RunnerGame({ onClose }: { onClose: () => void }) {
         if (g.obstacleX < 93 && g.obstacleX > 48 && g.playerY > -37) {
           g.alive = false; setOver(true); setRunning(false);
           const newBest = Math.max(best, g.score);
-          setBest(newBest); localStorage.setItem("doma-runner-best", String(newBest));
+          setBest(newBest); try { localStorage.setItem("doma-runner-best", String(newBest)); } catch { /* Storage may be unavailable in private browsing. */ }
         }
       }
       // Player
@@ -106,7 +106,7 @@ function RunnerGame({ onClose }: { onClose: () => void }) {
     <div className="game-window">
       <div className="game-top"><div><span className="live-dot" /> ARCADE SESSION <b>DOMA RUNNER</b></div><button className="icon-btn" onClick={onClose} aria-label="Close game"><X size={19} /></button></div>
       <div className="game-stats"><span>SCORE <b>{score.toString().padStart(4, "0")}</b></span><span>PERSONAL BEST <b>{best.toString().padStart(4, "0")}</b></span></div>
-      <canvas ref={canvasRef} width={650} height={280} className="runner-canvas" />
+      <canvas ref={canvasRef} width={650} height={280} className="runner-canvas" onPointerDown={() => { if (over) restart(); else jump(); }} aria-label="DOMA Runner playfield. Tap to jump." role="button" tabIndex={0} />
       {over && <div className="game-message"><span className="eyebrow">RUN COMPLETE</span><h2>Nice run.</h2><p>You scored {score} points.</p><button className="primary-btn" onClick={restart}><RotateCcw size={16} /> Play again</button></div>}
       <div className="game-controls"><button className="secondary-btn" onClick={() => setRunning(v => !v)} disabled={over}>{running ? <Pause size={16} /> : <Play size={16} />}{running ? "Pause" : "Resume"}</button><button className="primary-btn" onClick={over ? restart : jump}>{over ? <RotateCcw size={16} /> : <ArrowRight size={16} />}{over ? "Restart" : "Jump"}</button></div>
       <p className="game-hint">Use SPACE or ↑ to jump. Avoid the red blocks.</p>
