@@ -55,6 +55,14 @@ function RunnerGame({ onClose }: { onClose: () => void }) {
   }, [jump, over, restart, onClose]);
 
   useEffect(() => {
+    const pauseWhenHidden = () => {
+      if (document.hidden) setRunning(false);
+    };
+    document.addEventListener("visibilitychange", pauseWhenHidden);
+    return () => document.removeEventListener("visibilitychange", pauseWhenHidden);
+  }, []);
+
+  useEffect(() => {
     const canvas = canvasRef.current;
     const ctx = canvas?.getContext("2d");
     if (!canvas || !ctx) return;
