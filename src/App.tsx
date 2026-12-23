@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { getBestScore, recordGameResult } from "./core/profile";
+import { intersects } from "./core/collision";
 import {
   ArrowRight, Gamepad2, Globe2, Menu, Pause, Play, RotateCcw, ShieldCheck,
   Sparkles, Trophy, Wallet, X, Zap
@@ -78,7 +79,10 @@ function RunnerGame({ onClose }: { onClose: () => void }) {
         if (g.playerY === 0) { g.velocity = 0; g.jumping = false; }
         g.obstacleX -= 5 + Math.min(g.score / 180, 4);
         if (g.obstacleX < -30) { g.obstacleX = w + 20 + Math.random() * 130; g.score += 10; setScore(g.score); }
-        if (g.obstacleX < 93 && g.obstacleX > 48 && g.playerY > -37) {
+        if (intersects(
+          { x: 55, y: ground - 38 + g.playerY, width: 27, height: 30 },
+          { x: g.obstacleX, y: ground - 34, width: 22, height: 34 },
+        )) {
           g.alive = false; setOver(true); setRunning(false);
           const result = recordGameResult("runner", g.score);
           setBest(result.bestScore);
