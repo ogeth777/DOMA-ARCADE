@@ -1,14 +1,256 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#070b12" />
-    <meta name="description" content="DOMA ARCADE — a retro gaming universe built for the Doma ecosystem." />
-    <title>DOMA ARCADE — Play the classics, own the future</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>DOMA RUNNER // Futuristic Cyber Endless Runner</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="gameCanvas" aria-label="DOMA RUNNER Game Canvas"></canvas>
+
+    <!-- In-Game HUD -->
+    <div id="hud" class="hud hidden">
+      <div class="hud-top">
+        <div class="hud-panel hud-left">
+          <div class="stat-group">
+            <span class="stat-label">SCORE</span>
+            <span id="hudScore" class="stat-value primary-glow">0</span>
+          </div>
+          <div class="stat-row-mini">
+            <span class="mini-label">BEST <strong id="hudBest">0</strong></span>
+            <span id="hudMultiplier" class="multiplier-pill">x1</span>
+          </div>
+          <div class="combo-bar-wrap" title="Combo Streak">
+            <div id="hudComboFill" class="combo-bar-fill"></div>
+          </div>
+        </div>
+
+        <div class="hud-center">
+          <div id="hudPowerups" class="powerups-bar"></div>
+          <div id="zoneBanner" class="zone-banner hidden">SECTOR 01 // CYBER GRID</div>
+        </div>
+
+        <div class="hud-panel hud-right">
+          <div class="hud-metrics">
+            <div class="metric-chip">
+              <span class="metric-icon dist-icon">DIST</span>
+              <span id="hudDistance" class="metric-val">0m</span>
+            </div>
+            <div class="metric-chip">
+              <span class="metric-icon coin-icon">●</span>
+              <span id="hudCoins" class="metric-val">0</span>
+            </div>
+            <div class="metric-chip">
+              <span class="metric-icon doma-icon">◆</span>
+              <span id="hudDoma" class="metric-val">0</span>
+            </div>
+          </div>
+          <div class="hud-actions">
+            <button id="btnHudMute" class="icon-btn" type="button" title="Mute / Unmute Sound" aria-label="Toggle Sound">🔊</button>
+            <button id="btnHudPause" class="icon-btn" type="button" title="Pause (P)" aria-label="Pause Game">⏸</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="mobileHint" class="mobile-hint hidden">
+        Swipe <strong>UP</strong> to Jump • Swipe <strong>DOWN</strong> to Slide
+      </div>
+    </div>
+
+    <!-- Main Menu -->
+    <div id="menuScreen" class="overlay-screen">
+      <div class="panel menu-panel">
+        <div class="brand-badge">DOMA UNIVERSE // PROTOCOL 09</div>
+        <h1 class="game-title">
+          <span class="title-doma">DOMA</span>
+          <span class="title-runner">RUNNER</span>
+        </h1>
+        <p class="tagline">Outrun the grid. Dodge neon traps. Master the cybernetic void.</p>
+
+        <div class="record-strip">
+          <div class="record-item">
+            <span class="record-label">BEST SCORE</span>
+            <span id="menuBestScore" class="record-val">0</span>
+          </div>
+          <div class="record-item">
+            <span class="record-label">BEST DIST</span>
+            <span id="menuBestDist" class="record-val">0m</span>
+          </div>
+          <div class="record-item">
+            <span class="record-label">COIN BANK</span>
+            <span id="menuCoins" class="record-val coin-text">0</span>
+          </div>
+        </div>
+
+        <div class="menu-buttons">
+          <button id="btnStart" class="btn btn-primary btn-lg" type="button">
+            <span>INITIALIZE RUN</span>
+          </button>
+          <div class="btn-row">
+            <button id="btnSkins" class="btn btn-secondary" type="button">RUNNER SKINS</button>
+            <button id="btnHowTo" class="btn btn-secondary" type="button">HOW TO PLAY</button>
+          </div>
+          <div class="btn-row">
+            <button id="btnSettings" class="btn btn-ghost" type="button">SETTINGS</button>
+            <button id="btnMenuMute" class="btn btn-ghost" type="button">SOUND: ON</button>
+          </div>
+        </div>
+
+        <div class="controls-footer">
+          <span><strong>Desktop:</strong> Space / ↑ Jump • ↓ Slide • P Pause • R Restart</span>
+          <span><strong>Mobile:</strong> Swipe Up / Down</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pause Screen -->
+    <div id="pauseScreen" class="overlay-screen hidden">
+      <div class="panel modal-panel">
+        <div class="modal-kicker">SYSTEM INTERRUPT</div>
+        <h2 class="modal-title">PAUSED</h2>
+        <div class="menu-buttons">
+          <button id="btnResume" class="btn btn-primary" type="button">RESUME RUN (P)</button>
+          <button id="btnPauseRestart" class="btn btn-secondary" type="button">RESTART (R)</button>
+          <button id="btnPauseSettings" class="btn btn-ghost" type="button">SETTINGS</button>
+          <button id="btnPauseMenu" class="btn btn-ghost" type="button">MAIN MENU</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Game Over Screen -->
+    <div id="gameOverScreen" class="overlay-screen hidden">
+      <div class="panel modal-panel gameover-panel">
+        <div id="newRecordBadge" class="new-record-badge hidden">★ NEW PERSONAL RECORD ★</div>
+        <div class="modal-kicker danger-text">CONNECTION SEVERED</div>
+        <h2 class="modal-title">RUN TERMINATED</h2>
+
+        <div class="summary-grid">
+          <div class="summary-box highlight">
+            <span class="summary-label">FINAL SCORE</span>
+            <span id="goScore" class="summary-value">0</span>
+          </div>
+          <div class="summary-box">
+            <span class="summary-label">BEST SCORE</span>
+            <span id="goBest" class="summary-value">0</span>
+          </div>
+          <div class="summary-box">
+            <span class="summary-label">DISTANCE</span>
+            <span id="goDistance" class="summary-value">0m</span>
+          </div>
+          <div class="summary-box">
+            <span class="summary-label">COINS EARNED</span>
+            <span id="goCoins" class="summary-value coin-text">+0</span>
+          </div>
+          <div class="summary-box">
+            <span class="summary-label">DOMA SHARDS</span>
+            <span id="goDoma" class="summary-value doma-text">0</span>
+          </div>
+          <div class="summary-box">
+            <span class="summary-label">MAX MULTIPLIER</span>
+            <span id="goCombo" class="summary-value">x1</span>
+          </div>
+        </div>
+
+        <div class="menu-buttons">
+          <button id="btnRestart" class="btn btn-primary btn-lg" type="button">RUN AGAIN (R)</button>
+          <div class="btn-row">
+            <button id="btnGoSkins" class="btn btn-secondary" type="button">SKINS</button>
+            <button id="btnGoMenu" class="btn btn-ghost" type="button">MAIN MENU</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Skins Modal -->
+    <div id="skinsModal" class="overlay-screen hidden">
+      <div class="panel wide-panel">
+        <div class="modal-header">
+          <div>
+            <div class="modal-kicker">CYBERNETIC HANGAR</div>
+            <h2 class="modal-title">RUNNER SKINS</h2>
+          </div>
+          <div class="bank-pill">COIN BANK: <strong id="skinsCoinBank">0</strong></div>
+        </div>
+        <div id="skinsGrid" class="skins-grid"></div>
+        <div class="modal-footer">
+          <button id="btnCloseSkins" class="btn btn-secondary" type="button">BACK</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- How To Play Modal -->
+    <div id="howToModal" class="overlay-screen hidden">
+      <div class="panel wide-panel">
+        <div class="modal-header">
+          <div>
+            <div class="modal-kicker">TACTICAL BRIEFING</div>
+            <h2 class="modal-title">HOW TO PLAY</h2>
+          </div>
+        </div>
+        <div class="guide-grid">
+          <div class="guide-card">
+            <h3>CONTROLS</h3>
+            <ul>
+              <li><strong>Space / Up Arrow / W:</strong> Jump over spikes, drones, blades &amp; abyss gaps.</li>
+              <li><strong>Down Arrow / S:</strong> Slide under laser gates. Press mid-air to fast-fall into a slide!</li>
+              <li><strong>Mobile:</strong> Swipe Up to Jump, Swipe Down to Slide.</li>
+              <li><strong>P / Esc:</strong> Pause &nbsp;|&nbsp; <strong>R:</strong> Quick Restart.</li>
+            </ul>
+          </div>
+          <div class="guide-card">
+            <h3>POWER-UPS</h3>
+            <ul>
+              <li><span class="tag tag-cyan">SHIELD</span> Absorbs 1 fatal collision or rescues you from a gap.</li>
+              <li><span class="tag tag-purple">MAGNET</span> Pulls nearby Coins and DOMA Shards toward you.</li>
+              <li><span class="tag tag-gold">2X SCORE</span> Doubles all score gains for 10 seconds.</li>
+              <li><span class="tag tag-blue">HYPER BOOST</span> High-speed surge + auto-hover over gaps.</li>
+              <li><span class="tag tag-prism">PHASE INVINCIBLE</span> Smash through hazards for bonus points!</li>
+            </ul>
+          </div>
+          <div class="guide-card">
+            <h3>SCORING &amp; PROGRESSION</h3>
+            <ul>
+              <li>Distance, Coins, and <strong>DOMA Shards (◆)</strong> raise your score and build your <strong>Combo Multiplier (up to x5)</strong>.</li>
+              <li>Speed increases as you travel through 4 evolving DOMA environments.</li>
+              <li>Spend collected coins in the <strong>Runner Skins</strong> hangar to unlock new cyber suits!</li>
+            </ul>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button id="btnCloseHowTo" class="btn btn-primary" type="button">GOT IT</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settingsModal" class="overlay-screen hidden">
+      <div class="panel modal-panel">
+        <div class="modal-kicker">SYSTEM CONFIGURATION</div>
+        <h2 class="modal-title">SETTINGS</h2>
+        <div class="settings-list">
+          <label class="setting-row">
+            <span>Synthwave Music</span>
+            <input id="optMusic" type="checkbox" class="toggle-input" checked />
+          </label>
+          <label class="setting-row">
+            <span>Sound Effects</span>
+            <input id="optSfx" type="checkbox" class="toggle-input" checked />
+          </label>
+          <label class="setting-row">
+            <span>Screen Shake</span>
+            <input id="optShake" type="checkbox" class="toggle-input" checked />
+          </label>
+        </div>
+        <div class="menu-buttons">
+          <button id="btnResetSave" class="btn btn-danger-outline" type="button">RESET LOCAL DATA</button>
+          <button id="btnCloseSettings" class="btn btn-primary" type="button">SAVE &amp; CLOSE</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
 </html>
