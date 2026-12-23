@@ -78,3 +78,15 @@ Doma Mainnet uses ETH as its native gas token. Players need ETH on Doma to pay t
 
 ### Not implemented yet
 The current wallet screen is only an explanatory placeholder. No wallet connection, NFT contract, minting, ETH balance, score verification backend or on-chain rewards are implemented yet.
+
+
+## Hosting
+
+Cloudflare Pages project: `doma-arcade`
+Production URL: https://doma-arcade.pages.dev
+GitHub source: `ogeth777/DOMA-ARCADE`
+Production branch: `main`
+Build command: `npm run build`
+Build output: `dist`
+
+The Cloudflare Pages project is connected to the GitHub repository. The first deployment is pending; verify its status in Cloudflare before treating the URL as live.
