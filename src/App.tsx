@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
-  ArrowDownToLine, ArrowRight, AudioLines, ChevronDown, CircleHelp,
-  Gamepad2, Globe2, Joystick, Menu, Pause, Play, RotateCcw, ShieldCheck,
+  ArrowRight, Gamepad2, Globe2, Menu, Pause, Play, RotateCcw, ShieldCheck,
   Sparkles, Trophy, Wallet, X, Zap
 } from "lucide-react";
 
